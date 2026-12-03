@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shivam Sharma — AI &amp; Backend Engineer</title>
+  <meta name="description" content="Portfolio of Shivam Sharma, AI &amp; Backend Engineer specializing in production RAG pipelines, LangChain, OpenAI/Gemini LLMs, Node.js distributed systems, BullMQ, Redis, and MongoDB." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070B14',
+            surface: '#0F172A',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    html:not(.dark) {
+      color-scheme: light;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .grid-bg {
+      background-size: 36px 36px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    }
+    html:not(.dark) .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+    }
+    .hero-glow {
+      background:
+        radial-gradient(600px circle at 15% 15%, rgba(16, 185, 129, 0.14), transparent 60%),
+        radial-gradient(560px circle at 85% 20%, rgba(99, 102, 241, 0.15), transparent 60%);
+    }
+    html:not(.dark) .hero-glow {
+      background:
+        radial-gradient(600px circle at 15% 15%, rgba(16, 185, 129, 0.10), transparent 60%),
+        radial-gradient(560px circle at 85% 20%, rgba(99, 102, 241, 0.10), transparent 60%);
+    }
+    .node-active {
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.7), 0 12px 30px -10px rgba(16, 185, 129, 0.35);
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .pulse-dot {
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+    .nav-link-active {
+      color: #10b981;
+    }
+    html:not(.dark) .nav-link-active {
+      color: #059669;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200 transition-colors duration-300">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-obsidian/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-indigo-600 text-white font-mono font-semibold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          SS
+        </span>
+        <div class="leading-tight">
+          <div class="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">Shivam Sharma</div>
+          <div class="font-mono text-[11px] text-slate-500 dark:text-slate-400">AI &amp; Backend Engineer</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#architecture" data-nav="architecture" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Architecture</a>
+        <a href="#projects" data-nav="projects" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Projects</a>
+        <a href="#experience" data-nav="experience" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Experience</a>
+        <a href="#skills" data-nav="skills" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Skills</a>
+        <a href="#recognition" data-nav="recognition" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Awards</a>
+        <a href="#contact" data-nav="contact" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" type="button" aria-label="Toggle color theme"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 hover:border-emerald-500/60 transition-colors text-xs font-medium">
+          <i data-lucide="sun" id="themeIconSun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          <i data-lucide="moon" id="themeIconMoon" class="w-4 h-4 block dark:hidden text-indigo-600"></i>
+          <span id="themeLabel" class="hidden sm:inline">Light</span>
+        </button>
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition-colors">
+          <span>Hire / Connect</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false"
+          class="md:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200">
+          <i data-lucide="menu" id="mobileMenuIconOpen" class="w-5 h-5"></i>
+          <i data-lucide="x" id="mobileMenuIconClose" class="w-5 h-5 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian px-4 py-4 space-y-2">
+      <a href="#architecture" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Architecture</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Experience</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Skills</a>
+      <a href="#recognition" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Awards &amp; Education</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden grid-bg hero-glow border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Narrative -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
+              <span>Open to New Opportunities</span>
+              <span class="text-emerald-600/50 dark:text-emerald-400/50">•</span>
+              <span class="font-mono">Remote / Indore, India</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+                Building <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 via-cyan-500 to-indigo-500">Production AI &amp; RAG</span> on Distributed Backends.
+              </h1>
+              <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                I'm <strong class="text-slate-900 dark:text-white font-semibold">Shivam Sharma</strong>, an AI &amp; Backend Engineer with ~3 years of experience architecting production RAG pipelines (<span class="font-mono text-sm text-emerald-700 dark:text-emerald-400">LangChain</span>, <span class="font-mono text-sm text-emerald-700 dark:text-emerald-400">OpenAI/Gemini</span>, <span class="font-mono text-sm text-emerald-700 dark:text-emerald-400">MongoDB Vector Search</span>) on top of high-throughput Node.js, BullMQ, and Redis systems.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#architecture" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-lg shadow-emerald-600/20 transition-all">
+                <i data-lucide="cpu" class="w-4 h-4"></i>
+                <span>Explore Live Architecture</span>
+              </a>
+              <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 hover:border-emerald-500/60 text-slate-800 dark:text-slate-100 text-sm font-semibold transition-all">
+                <i data-lucide="layers" class="w-4 h-4"></i>
+                <span>View Production Work</span>
+              </a>
+              <button type="button" id="heroCopyEmailBtn"
+                class="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/60 hover:border-cyan-500/60 text-slate-700 dark:text-slate-300 text-xs font-mono transition-all">
+                <i data-lucide="copy" class="w-3.5 h-3.5 text-cyan-500"></i>
+                <span>shiv.sharma4709@gmail.com</span>
+              </button>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex flex-wrap items-center gap-4 pt-2 text-sm text-slate-600 dark:text-slate-400">
+              <a href="https://github.com/SHIVAM47-09" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 hover:text-slate-900 dark:hover:text-white transition-colors">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                <span>github.com/SHIVAM47-09</span>
+              </a>
+              <span class="text-slate-300 dark:text-slate-700">|</span>
+              <a href="https://www.linkedin.com/in/shivam-sharma-a86504269/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 hover:text-slate-900 dark:hover:text-white transition-colors">
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                <span>LinkedIn Profile</span>
+              </a>
+              <span class="text-slate-300 dark:text-slate-700">|</span>
+              <span class="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-medium">
+                <i data-lucide="trophy" class="w-4 h-4"></i>
+                <span>IIT Madras Hackathon Winner</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Engineering Spec Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-surface/90 shadow-xl overflow-hidden backdrop-blur">
+              <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/90 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                </div>
+                <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">engineer.profile.json</span>
+              </div>
+              <div class="p-5 font-mono text-xs sm:text-[13px] leading-relaxed space-y-2.5">
+                <div><span class="text-slate-400">{</span></div>
+                <div class="pl-4">
+                  <span class="text-indigo-600 dark:text-indigo-400">"role"</span>: <span class="text-emerald-700 dark:text-emerald-400">"AI &amp; Backend Engineer"</span>,
+                </div>
+                <div class="pl-4">
+                  <span class="text-indigo-600 dark:text-indigo-400">"experience"</span>: <span class="text-amber-600 dark:text-amber-300">"~3 years (Nov 2023 – Jul 2026)"</span>,
+                </div>
+                <div class="pl-4">
+                  <span class="text-indigo-600 dark:text-indigo-400">"ai_stack"</span>: [<span class="text-cyan-700 dark:text-cyan-300">"RAG"</span>, <span class="text-cyan-700 dark:text-cyan-300">"LangChain"</span>, <span class="text-cyan-700 dark:text-cyan-300">"OpenAI"</span>, <span class="text-cyan-700 dark:text-cyan-300">"Gemini"</span>, <span class="text-cyan-700 dark:text-cyan-300">"Vector Search"</span>],
+                </div>
+                <div class="pl-4">
+                  <span class="text-indigo-600 dark:text-indigo-400">"systems"</span>: [<span class="text-cyan-700 dark:text-cyan-300">"Node.js"</span>, <span class="text-cyan-700 dark:text-cyan-300">"BullMQ"</span>, <span class="text-cyan-700 dark:text-cyan-300">"Redis"</span>, <span class="text-cyan-700 dark:text-cyan-300">"MongoDB"</span>, <span class="text-cyan-700 dark:text-cyan-300">"Docker/PM2"</span>],
+                </div>
+                <div class="pl-4">
+                  <span class="text-indigo-600 dark:text-indigo-400">"leadership"</span>: <span class="text-emerald-700 dark:text-emerald-400">"Led team of 5 engineers"</span>,
+                </div>
+                <div class="pl-4">
+                  <span class="text-indigo-600 dark:text-indigo-400">"status"</span>: <span class="text-emerald-600 dark:text-emerald-400 font-semibold">"AVAILABLE_FOR_HIRE"</span>
+                </div>
+                <div><span class="text-slate-400">}</span></div>
+              </div>
+              <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/60 flex items-center justify-between text-xs">
+                <span class="text-slate-500 dark:text-slate-400">Shipped across <strong class="text-slate-800 dark:text-slate-200">5 SaaS products</strong></span>
+                <span class="font-mono text-emerald-600 dark:text-emerald-400">HTTP 200 OK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Impact Metrics Strip -->
+        <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-surface/80 backdrop-blur">
+            <div class="font-mono text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-400">~40%</div>
+            <div class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 mt-1">Heavy-Query Latency Cut</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">MongoDB aggregations, indexes &amp; Redis</div>
+          </div>
+          <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-surface/80 backdrop-blur">
+            <div class="font-mono text-2xl sm:text-3xl font-bold text-cyan-600 dark:text-cyan-400">100+</div>
+            <div class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 mt-1">Production APIs Built</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">REST &amp; GraphQL across KMH &amp; RateX</div>
+          </div>
+          <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-surface/80 backdrop-blur">
+            <div class="font-mono text-2xl sm:text-3xl font-bold text-indigo-600 dark:text-indigo-400">~85%</div>
+            <div class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 mt-1">Task Completion Lift</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Concurrent node-cron job scheduler</div>
+          </div>
+          <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-surface/80 backdrop-blur">
+            <div class="font-mono text-2xl sm:text-3xl font-bold text-amber-600 dark:text-amber-400">1st / 50+</div>
+            <div class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 mt-1">IIT Madras Hackathon</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Nutanix distributed workflow engine</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive System Architecture Explorer -->
+    <section id="architecture" class="py-16 sm:py-20 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">Interactive System Blueprints</div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Production Architectures I've Built</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
+              Click any stage or run the trace simulation to inspect how I architect grounded RAG pipelines and fault-tolerant webhook sync engines.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-200/70 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800 self-start md:self-auto">
+            <button type="button" data-arch-tab="rag"
+              class="arch-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-emerald-600 text-white shadow-sm">
+              Production RAG Pipeline
+            </button>
+            <button type="button" data-arch-tab="pms"
+              class="arch-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+              PMS Webhook Sync
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 shadow-sm">
+          <!-- Pipeline Header + Simulate Button -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <h3 id="archTitle" class="text-lg font-bold text-slate-900 dark:text-white"></h3>
+              <p id="archSubtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5"></p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="simulateArchBtn"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                <span id="simulateArchLabel">Simulate Request Trace</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Nodes Grid -->
+          <div id="archNodesContainer" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+
+          <!-- Inspector & Trace Output -->
+          <div class="mt-6 grid lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-7 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-obsidian/80 p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <span id="stageBadge" class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold"></span>
+                <span id="stageLatency" class="font-mono text-xs text-slate-500 dark:text-slate-400"></span>
+              </div>
+              <h4 id="stageTitle" class="text-base font-bold text-slate-900 dark:text-white mt-2.5"></h4>
+              <p id="stageDesc" class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed"></p>
+              <div id="stageTechTags" class="flex flex-wrap gap-1.5 mt-4"></div>
+            </div>
+
+            <div class="lg:col-span-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-200 p-4 font-mono text-xs flex flex-col justify-between">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-2.5">
+                <span class="text-slate-400">trace.log</span>
+                <span id="traceStatus" class="text-emerald-400">IDLE</span>
+              </div>
+              <div id="traceLogOutput" class="space-y-1.5 min-h-[120px] max-h-[170px] overflow-y-auto text-[11px] leading-relaxed"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="py-16 sm:py-20 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">Selected Production Systems</div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Featured Projects</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">Multi-tenant SaaS backends, AI chat over live operational data, and realtime automation platforms.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="projectFilters">
+            <button type="button" data-project-filter="all" class="proj-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white transition-colors">All (4)</button>
+            <button type="button" data-project-filter="ai" class="proj-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300/80 dark:hover:bg-slate-700 transition-colors">AI &amp; RAG</button>
+            <button type="button" data-project-filter="distributed" class="proj-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300/80 dark:hover:bg-slate-700 transition-colors">Distributed Systems</button>
+            <button type="button" data-project-filter="saas" class="proj-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300/80 dark:hover:bg-slate-700 transition-colors">Realtime &amp; SaaS</button>
+          </div>
+        </div>
+
+        <div id="projectsGrid" class="grid md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-16 sm:py-20 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">Career Progression</div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Work Experience</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">From Backend Intern to Software Engineer II &amp; Team Lead across multi-tenant hospitality SaaS.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="expFilters">
+            <button type="button" data-exp-filter="all" class="exp-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white transition-colors">All Highlights</button>
+            <button type="button" data-exp-filter="ai" class="exp-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300/80 dark:hover:bg-slate-700 transition-colors">AI &amp; RAG</button>
+            <button type="button" data-exp-filter="systems" class="exp-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300/80 dark:hover:bg-slate-700 transition-colors">Distributed &amp; DevOps</button>
+            <button type="button" data-exp-filter="leadership" class="exp-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300/80 dark:hover:bg-slate-700 transition-colors">Leadership &amp; Impact</button>
+          </div>
+        </div>
+
+        <div id="experienceTimeline" class="relative space-y-6 before:hidden sm:before:block before:absolute before:left-5 before:top-3 before:bottom-3 before:w-px before:bg-slate-200 dark:before:bg-slate-800"></div>
+      </div>
+    </section>
+
+    <!-- Skills Matrix -->
+    <section id="skills" class="py-16 sm:py-20 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">Technical Arsenal</div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Skills &amp; Technologies</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="skillFilters">
+            <button type="button" data-skill-filter="all" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition-colors">All</button>
+            <button type="button" data-skill-filter="ai" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors">AI &amp; LLM</button>
+            <button type="button" data-skill-filter="backend" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors">Backend &amp; APIs</button>
+            <button type="button" data-skill-filter="distributed" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors">Distributed</button>
+            <button type="button" data-skill-filter="databases" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors">Databases</button>
+            <button type="button" data-skill-filter="devops" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors">DevOps</button>
+            <button type="button" data-skill-filter="languages" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors">Languages &amp; Integrations</button>
+          </div>
+        </div>
+
+        <div id="skillsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- Achievements & Education -->
+    <section id="recognition" class="py-16 sm:py-20 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <div class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">Recognition &amp; Credentials</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Achievements &amp; Education</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <!-- Featured Award + Achievements -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="p-6 rounded-2xl border border-amber-500/35 bg-gradient-to-br from-amber-500/10 via-white to-white dark:from-amber-500/10 dark:via-surface dark:to-surface shadow-sm">
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="trophy" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold">1st Place · 50+ Teams</span>
+                    <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Jul 2025</span>
+                  </div>
+                  <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1.5">Winner — Nutanix Hackathon at IIT Madras</h3>
+                  <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                    Built a high-performance distributed workflow execution engine in Node.js on cloud infrastructure, placing 1st among 50+ competing teams.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface">
+                <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
+                  <i data-lucide="users" class="w-4 h-4"></i>
+                </div>
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Promoted to Team Lead</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                  Led a team of 5 engineers across architecture decisions, code reviews, merge approvals, release management, and on-call debugging.
+                </p>
+              </div>
+              <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface">
+                <div class="w-9 h-9 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
+                  <i data-lucide="award" class="w-4 h-4"></i>
+                </div>
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">100% Merit Scholarship</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                  Awarded a 100% undergraduate merit-based fee concession for academic excellence in Computer Science.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education Card -->
+          <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2.5 mb-5">
+                <div class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                  <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Education</h3>
+              </div>
+
+              <div class="space-y-5">
+                <div class="pl-4 border-l-2 border-emerald-500">
+                  <div class="font-mono text-xs text-emerald-600 dark:text-emerald-400 font-semibold">Postgraduate</div>
+                  <div class="text-base font-bold text-slate-900 dark:text-white mt-0.5">Master of Computer Applications (MCA)</div>
+                  <div class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Computer Science · Sage University, Indore</div>
+                </div>
+                <div class="pl-4 border-l-2 border-indigo-500">
+                  <div class="font-mono text-xs text-indigo-600 dark:text-indigo-400 font-semibold">Undergraduate · 100% Merit Scholarship</div>
+                  <div class="text-base font-bold text-slate-900 dark:text-white mt-0.5">Bachelor of Science (B.Sc.)</div>
+                  <div class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Computer Science · Govt. Nirbhay Singh Patel Science College, Indore</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <span>Indore, Madhya Pradesh, India</span>
+              <span class="font-mono text-emerald-600 dark:text-emerald-400">CS Foundation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <div class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">Get In Touch</div>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Let's Build Something Reliable</h2>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                Currently open to <strong class="text-slate-900 dark:text-white">AI Engineer</strong>, <strong class="text-slate-900 dark:text-white">Senior Backend Engineer</strong>, and <strong class="text-slate-900 dark:text-white">Distributed Systems</strong> roles (Remote or India).
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Email</div>
+                    <a href="mailto:shiv.sharma4709@gmail.com" class="text-sm font-mono font-medium text-slate-900 dark:text-white hover:text-emerald-500 truncate block">shiv.sharma4709@gmail.com</a>
+                  </div>
+                </div>
+                <button type="button" data-copy="shiv.sharma4709@gmail.com" data-copy-label="Email"
+                  class="copy-btn px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-emerald-500 transition-colors shrink-0">
+                  Copy
+                </button>
+              </div>
+
+              <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Phone</div>
+                    <a href="tel:+919165374616" class="text-sm font-mono font-medium text-slate-900 dark:text-white hover:text-cyan-500 block">+91 9165374616</a>
+                  </div>
+                </div>
+                <button type="button" data-copy="+91 9165374616" data-copy-label="Phone number"
+                  class="copy-btn px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-cyan-500 transition-colors shrink-0">
+                  Copy
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <a href="https://www.linkedin.com/in/shivam-sharma-a86504269/" target="_blank" rel="noopener noreferrer"
+                  class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface hover:border-emerald-500/60 flex items-center justify-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100 transition-colors">
+                  <i data-lucide="linkedin" class="w-4 h-4 text-sky-500"></i>
+                  <span>LinkedIn</span>
+                </a>
+                <a href="https://github.com/SHIVAM47-09" target="_blank" rel="noopener noreferrer"
+                  class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface hover:border-emerald-500/60 flex items-center justify-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100 transition-colors">
+                  <i data-lucide="github" class="w-4 h-4"></i>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Message Composer -->
+          <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-6 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Send a Quick Note</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Composes a ready-to-send email or copies your message directly to clipboard.</p>
+
+            <form id="contactForm" class="mt-5 space-y-4" novalidate>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contactName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Your Name</label>
+                  <input id="contactName" type="text" required placeholder="e.g. Priya Verma"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-obsidian text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/60" />
+                </div>
+                <div>
+                  <label for="contactEmail" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Your Email</label>
+                  <input id="contactEmail" type="email" required placeholder="you@company.com"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-obsidian text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/60" />
+                </div>
+              </div>
+              <div>
+                <label for="contactTopic" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Topic</label>
+                <select id="contactTopic"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-obsidian text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/60">
+                  <option value="Full-Time AI / Backend Role">Full-Time AI / Backend Role</option>
+                  <option value="RAG &amp; LLM System Architecture">RAG &amp; LLM System Architecture</option>
+                  <option value="Distributed Backend / Node.js Consulting">Distributed Backend / Node.js Consulting</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </div>
+              <div>
+                <label for="contactMessage" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+                <textarea id="contactMessage" rows="4" required placeholder="Tell me about the role, team, or technical challenge..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-obsidian text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/60"></textarea>
+              </div>
+              <div id="contactError" class="hidden text-xs font-medium text-rose-500"></div>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="submit"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Open Email Draft</span>
+                </button>
+                <button type="button" id="copyFormSummaryBtn"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-emerald-500/60 text-slate-700 dark:text-slate-200 text-sm font-medium transition-colors">
+                  <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                  <span>Copy Message</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 bg-white/60 dark:bg-obsidian">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div>© 2026 Shivam Sharma · AI &amp; Backend Engineer · Indore, India</div>
+      <div class="flex items-center gap-4">
+        <a href="#top" class="hover:text-emerald-500 transition-colors">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Deep-Dive Modal -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface shadow-2xl">
+      <div class="sticky top-0 z-10 px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-surface/95 backdrop-blur flex items-start justify-between gap-4">
+        <div>
+          <div id="modalSubtitle" class="font-mono text-xs text-emerald-600 dark:text-emerald-400 font-semibold"></div>
+          <h3 id="modalTitle" class="text-xl font-bold text-slate-900 dark:text-white mt-0.5"></h3>
+        </div>
+        <button type="button" id="closeModalBtn" aria-label="Close modal"
+          class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-5">
+        <div id="modalImpactBanner" class="p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-sm text-emerald-800 dark:text-emerald-200 font-medium"></div>
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold mb-2.5">Architecture &amp; Engineering Highlights</h4>
+          <ul id="modalBullets" class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300"></ul>
+        </div>
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold mb-2">Tech Stack</h4>
+          <div id="modalStack" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div id="modalFooterLinks" class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 transition-all duration-300">
+    <div class="px-4 py-3 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-white shrink-0"></i>
+      <span id="toastMessage">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GROUNDED DATA (100% sourced from Shivam Sharma's resumes & user choices)
+    // =========================================================================
+    const ARCHITECTURES = {
+      rag: {
+        title: 'Production RAG Pipeline — Live Operational Data Chat',
+        subtitle: 'Built for KnowMyHotel (KMH) so non-technical hotel teams query live booking, inventory, and rate datasets in natural language.',
+        stages: [
+          {
+            step: '01',
+            short: 'NL Query',
+            title: 'Natural-Language Query & Tenant Guard',
+            latency: 'JWT + RBAC Verified',
+            desc: 'Non-technical users submit operational questions through a live AI chat interface. Requests pass through JWT authentication, RBAC tier checks (admin, hotel, operations), and rate limiting before entering the RAG layer.',
+            tech: ['Express.js', 'JWT', 'RBAC', 'Rate Limiting'],
+            log: '[01/05] POST /api/ai/query · tenant=verified · RBAC=hotel_ops · passed rate-limit'
+          },
+          {
+            step: '02',
+            short: 'Orchestrator',
+            title: 'LangChain Retrieval Orchestration',
+            latency: 'LangChain Pipeline',
+            desc: 'LangChain orchestrates query routing, document chunking workflows, and retrieval chains so operational documents and structured hotel metrics are cleanly segmented for semantic lookup.',
+            tech: ['LangChain', 'Node.js', 'TypeScript', 'Document Chunking'],
+            log: '[02/05] LangChain orchestrator initialized · query normalized for semantic retrieval'
+          },
+          {
+            step: '03',
+            short: 'Embeddings',
+            title: 'Embedding Generation (OpenAI / Gemini)',
+            latency: 'Dense Vector Encoding',
+            desc: 'Operational datasets and incoming natural-language queries are converted into semantic embeddings using OpenAI and Gemini APIs for meaning-based matching rather than brittle keyword filters.',
+            tech: ['OpenAI API', 'Gemini API', 'Embeddings'],
+            log: '[03/05] Generated query embedding vector via OpenAI/Gemini API'
+          },
+          {
+            step: '04',
+            short: 'Vector Search',
+            title: 'MongoDB Vector Search Retrieval',
+            latency: 'Indexed Top-K Match',
+            desc: 'Semantic similarity search runs directly over MongoDB Vector Storage alongside live multi-tenant operational collections, retrieving the highest-relevance booking, inventory, and rate context.',
+            tech: ['MongoDB Vector Search', 'Semantic Search', 'Multi-Tenant Filter'],
+            log: '[04/05] MongoDB Vector Search returned top-K grounded operational chunks'
+          },
+          {
+            step: '05',
+            short: 'Grounded LLM',
+            title: 'Prompt-Engineered Grounded Response',
+            latency: 'Hallucination-Resistant',
+            desc: 'Retrieved operational records are injected into tightly engineered prompts for OpenAI/Gemini models, returning accurate, grounded natural-language answers directly in the live chat UI.',
+            tech: ['Prompt Engineering', 'LLM Orchestration', 'OpenAI / Gemini'],
+            log: '[05/05] Grounded response streamed to live AI chat UI · status=200 OK'
+          }
+        ]
+      },
+      pms: {
+        title: 'Webhook-Driven PMS Sync Pipeline — Zero-Timeout Ingestion',
+        subtitle: 'Connects WinCloud & external PMS providers to multi-tenant SaaS platforms across millions of records with controlled concurrency.',
+        stages: [
+          {
+            step: '01',
+            short: 'PMS Webhook',
+            title: 'Real-Time PMS Event Delivery',
+            latency: 'Multi-Tenant Events',
+            desc: 'External Property Management Systems (such as WinCloud PMS) push real-time hotel, booking, inventory, and rate-update payloads to public ingestion endpoints.',
+            tech: ['WinCloud PMS', 'Webhooks', 'Node.js'],
+            log: '[01/05] Incoming PMS webhook · event=inventory_rate_update · multi-tenant payload'
+          },
+          {
+            step: '02',
+            short: 'Security Guard',
+            title: 'Encrypted Shared-Key & Replay Protection',
+            latency: 'Time-Window Validated',
+            desc: 'Every public ingestion request is verified using encrypted shared-key webhook signatures, strict time-window validation, and API key authentication to block replay attacks.',
+            tech: ['Encrypted Shared-Key', 'Time-Window Check', 'API Key Auth'],
+            log: '[02/05] Signature & time-window verified · replay check PASSED'
+          },
+          {
+            step: '03',
+            short: 'HTTP 200 Ack',
+            title: 'Immediate-Acknowledgment Ingestion Model',
+            latency: '<10ms HTTP 200',
+            desc: 'Instead of blocking on heavy database writes, the API immediately acknowledges with HTTP 200 within milliseconds and enqueues the job — completely eliminating upstream webhook timeouts.',
+            tech: ['Express.js', 'Async Offload', 'Zero Timeouts'],
+            log: '[03/05] Returned HTTP 200 OK in <10ms · job handed off to BullMQ/Redis'
+          },
+          {
+            step: '04',
+            short: 'BullMQ Queue',
+            title: 'Redis-Backed Queue with Configurable Retries',
+            latency: 'Up to 5 Retries',
+            desc: 'BullMQ backed by Redis buffers burst traffic, applies rate-limited processing, and executes backoff retries with up to 5 configurable attempts for transient downstream failures.',
+            tech: ['BullMQ', 'Redis Queues', 'Retry/Backoff'],
+            log: '[04/05] Job queued in BullMQ · retry_policy=5_attempts · rate-limiter active'
+          },
+          {
+            step: '05',
+            short: 'PM2 + MongoDB',
+            title: 'Controlled-Concurrency Workers & Cache Layer',
+            latency: '~40% Latency Cut',
+            desc: 'A PM2 worker ecosystem processes sync jobs in parallel with controlled concurrency, executing MongoDB bulk writes and compound-indexed aggregations layered with Redis caching.',
+            tech: ['PM2 Ecosystem', 'MongoDB Bulk Writes', 'Redis Cache', 'DigitalOcean'],
+            log: '[05/05] PM2 worker committed MongoDB bulkWrite & refreshed Redis cache · DONE'
+          }
+        ]
+      }
+    };
+
+    const PROJECTS = [
+      {
+        id: 'kmh',
+        title: 'KnowMyHotel (KMH)',
+        subtitle: 'AI-Powered Multi-Tenant Hospitality SaaS Platform',
+        categories: ['ai', 'distributed'],
+        url: 'https://www.knowmyhotel.com/',
+        impact: 'Live AI chat backed by production RAG + zero-timeout WinCloud PMS sync across multi-tenant hotels.',
+        summary: 'Architected the end-to-end backend and production RAG pipeline enabling non-technical users to query live hotel operational data in natural language alongside real-time PMS sync.',
+        bullets: [
+          'Extended the platform with a production RAG pipeline (MongoDB vector embeddings, LangChain, OpenAI/Gemini) and a live AI chat interface for grounded, hallucination-resistant natural-language analytics.',
+          'Built webhook ingestion and BullMQ/Redis worker pipelines for hotel, booking, inventory, and rate synchronization with queue-based retries (up to 5 attempts), time-window validation, and rate-limited processing.',
+          'Managed the PM2 worker ecosystem and DigitalOcean deployments with Nginx, SSL, and GitHub Actions CI/CD using self-hosted runners for protected-branch deploys.',
+          'Secured all API routes with JWT authentication, RBAC enforcement, encrypted shared-key webhook checks, and rate limiting.'
+        ],
+        stack: ['Node.js', 'LangChain', 'OpenAI / Gemini', 'MongoDB Vector Search', 'BullMQ', 'Redis', 'PM2', 'DigitalOcean', 'GitHub Actions']
+      },
+      {
+        id: 'ratex',
+        title: 'RateX',
+        subtitle: 'Revenue Management & Pricing Intelligence Platform',
+        categories: ['distributed', 'saas'],
+        url: 'https://www.ratex.retvenslabs.com/',
+        impact: 'Led a team of 5 engineers and cut data retrieval latency by ~30% via compound indexes & Redis caching.',
+        summary: 'Led backend architecture for hotel revenue management teams, combining high-throughput APIs, scheduled competitor pricing pipelines, and live Socket.io dashboards.',
+        bullets: [
+          'Led backend architecture for a team of 5 engineers across API design, code reviews, merge approvals, and production release management.',
+          'Redesigned slow APIs and MongoDB queries holding millions of records using aggregation pipelines, compound indexes, and Redis caching — cutting data retrieval latency by ~30%.',
+          'Built cron-driven competitor rate analysis pipelines that auto-aggregate pricing intelligence on a scheduled cadence and push live updates to Socket.io dashboards.'
+        ],
+        stack: ['Node.js', 'Express.js', 'MongoDB', 'Redis', 'Socket.io', 'node-cron', 'REST & GraphQL']
+      },
+      {
+        id: 'hotel-audit',
+        title: 'Hotel Audit',
+        subtitle: 'Automated Hotel Audit & Analytics Platform',
+        categories: ['saas'],
+        url: 'https://hotelauditreport.com/',
+        impact: 'Cut audit report turnaround time from hours to minutes with automated PDF & SendGrid workflows.',
+        summary: 'Owned end-to-end backend delivery from scratch for a live hospitality audit and analytics product with scheduled report generation and strict RBAC security.',
+        bullets: [
+          'Owned backend delivery from scratch using Node.js, Express.js, and MongoDB for a live hotel audit and analytics platform.',
+          'Built scheduled audit report generation with automated PDF creation and email delivery via SendGrid, reducing audit turnaround from hours to minutes.',
+          'Secured all API routes with JWT authentication, granular RBAC enforcement, and rate limiting to protect sensitive audit and financial data.'
+        ],
+        stack: ['Node.js', 'Express.js', 'MongoDB', 'SendGrid', 'JWT', 'RBAC', 'Rate Limiting']
+      },
+      {
+        id: 'revsales',
+        title: 'RevSales / R-World',
+        subtitle: 'Realtime CRM, Task & Notification Platform',
+        categories: ['saas', 'distributed'],
+        url: null,
+        impact: 'Lifted measured task completion rates by ~85% and boosted operational productivity by ~40%.',
+        summary: 'Built lead-management CRM workflows and a realtime cross-team task and reminder engine powered by Socket.io, node-cron, WhatsApp Business API, and SendGrid.',
+        bullets: [
+          'Built RevSales CRM workflows automating lead collection, team-wise distribution, follow-ups, and customer outreach through WhatsApp Business API and email.',
+          'Designed a realtime task and reminder system (R-World) using Socket.io and concurrent node-cron schedulers for cross-team operational coordination.',
+          'Automated operational reporting and notification dispatch with ExcelJS, WhatsApp Business API, and SendGrid.'
+        ],
+        stack: ['Node.js', 'Socket.io', 'node-cron', 'WhatsApp Business API', 'SendGrid', 'ExcelJS', 'MongoDB']
+      }
+    ];
+
+    const EXPERIENCE = [
+      {
+        role: 'Software Engineer II',
+        company: 'Romeo Bravo Software (RBS)',
+        note: 'formerly Retvens Services',
+        period: 'Feb 2026 – July 2026',
+        location: 'Remote',
+        bullets: [
+          { text: 'Owned contributions to production PMS-integrated Node.js services, strengthening webhook ingestion and BullMQ worker pipelines serving live multi-tenant hotel operations.', tags: ['systems'] },
+          { text: 'Extended distributed synchronization architecture to new PMS integrations, maintaining concurrency controls and retry logic across booking, inventory, and rate-update flows at scale.', tags: ['systems'] },
+          { text: 'Managed deployment and observability workflows — PM2 process configuration, queue health monitoring, and CI/CD pipeline maintenance on DigitalOcean via GitHub Actions.', tags: ['systems', 'leadership'] }
+        ]
+      },
+      {
+        role: 'Senior Backend Developer',
+        company: 'Retvens Services',
+        note: 'Promoted to Team Lead (5 Engineers)',
+        period: 'Nov 2024 – Feb 2026',
+        location: 'Remote',
+        bullets: [
+          { text: 'Architected a production RAG pipeline (document chunking, OpenAI/Gemini embeddings, MongoDB Vector Search orchestrated via LangChain) powering a live AI chat interface for grounded, hallucination-resistant querying of live hotel operational data.', tags: ['ai'] },
+          { text: 'Applied prompt engineering and semantic retrieval techniques to ground LLM responses across live booking, inventory, and rate datasets.', tags: ['ai'] },
+          { text: 'Architected webhook-driven synchronization pipelines connecting WinCloud PMS to internal SaaS platforms for real-time multi-tenant updates.', tags: ['systems'] },
+          { text: 'Designed an immediate-acknowledgment ingestion model returning HTTP 200 within milliseconds and offloading work to BullMQ/Redis workers — eliminating webhook timeouts and enabling up to 5 configurable retries.', tags: ['systems'] },
+          { text: 'Optimized MongoDB collections holding millions of records with aggregation pipelines, compound indexes, bulk writes, and Redis caching — cutting average API response time by ~30% and heavy-query latency by ~40%.', tags: ['systems', 'leadership'] },
+          { text: 'Built and maintained 100+ REST & GraphQL endpoints across KnowMyHotel and RateX; implemented encrypted shared-key webhook verification, time-window validation, and API key auth to prevent replay attacks.', tags: ['systems'] },
+          { text: 'Configured a PM2 worker ecosystem with controlled concurrency and owned DigitalOcean production infrastructure (Nginx, SSL, Docker, PM2, GitHub Actions CI/CD with self-hosted runners).', tags: ['systems'] },
+          { text: 'Led a team of 5 engineers across architecture decisions, code review, merge approvals, release management, and production on-call debugging.', tags: ['leadership'] }
+        ]
+      },
+      {
+        role: 'Associate Backend Developer',
+        company: 'Retvens Services',
+        note: null,
+        period: 'Dec 2023 – Oct 2024',
+        location: 'Indore, India',
+        bullets: [
+          { text: 'Engineered a node-cron scheduler managing concurrent scheduled jobs for automated reporting, notification dispatch, and data sync — lifting measured task completion rates by ~85%.', tags: ['systems', 'leadership'] },
+          { text: 'Built realtime task and notification modules using Socket.io for live updates and cross-team operational alerts.', tags: ['systems'] },
+          { text: 'Implemented JWT-based authentication and RBAC across service routes for admin, hotel, and operations user tiers.', tags: ['systems'] },
+          { text: 'Automated reporting and notification pipelines using ExcelJS, WhatsApp Business API, and SendGrid — improving operational productivity by ~40%.', tags: ['leadership'] },
+          { text: 'Mentored junior developers, scoped feature work into tasks, and ran structured code reviews to maintain codebase quality.', tags: ['leadership'] }
+        ]
+      },
+      {
+        role: 'Backend Developer Intern',
+        company: 'Retvens Services',
+        note: null,
+        period: 'Nov 2023 – Dec 2023',
+        location: 'Indore, India',
+        bullets: [
+          { text: 'Contributed to production Node.js services through bug fixes, API enhancements, and MongoDB query optimizations under senior engineering review.', tags: ['systems'] }
+        ]
+      }
+    ];
+
+    const SKILLS = [
+      {
+        id: 'ai',
+        title: 'AI & LLM Engineering',
+        icon: 'sparkles',
+        accent: 'emerald',
+        items: ['RAG Pipelines', 'LangChain', 'OpenAI API', 'Gemini API', 'Prompt Engineering', 'Semantic Search', 'Embeddings', 'MongoDB Vector Storage', 'LLM Orchestration', 'Natural Language Interfaces']
+      },
+      {
+        id: 'backend',
+        title: 'Backend & APIs',
+        icon: 'server',
+        accent: 'cyan',
+        items: ['Node.js', 'Express.js', 'REST APIs', 'GraphQL', 'JWT Auth', 'RBAC', 'Rate Limiting', 'API Key Validation', 'Webhook Ingestion & Processing']
+      },
+      {
+        id: 'distributed',
+        title: 'Distributed Systems & Realtime',
+        icon: 'workflow',
+        accent: 'indigo',
+        items: ['BullMQ', 'Redis Queues', 'Background Workers', 'Event-Driven Architecture', 'Retry / Backoff Strategies', 'node-cron Schedulers', 'Concurrency Control', 'Socket.io', 'WebSockets']
+      },
+      {
+        id: 'databases',
+        title: 'Databases & Caching',
+        icon: 'database',
+        accent: 'amber',
+        items: ['MongoDB', 'Aggregation Pipelines', 'Compound Indexes', 'Bulk Writes', 'Query Optimization', 'Redis Caching', 'Redis Pub/Sub']
+      },
+      {
+        id: 'devops',
+        title: 'Infrastructure & DevOps',
+        icon: 'cloud',
+        accent: 'sky',
+        items: ['Docker', 'PM2', 'Nginx', 'SSL', 'GitHub Actions', 'Self-Hosted Runners', 'DigitalOcean', 'Render', 'CI/CD', 'System Design', 'Monitoring & Logging']
+      },
+      {
+        id: 'languages',
+        title: 'Languages, Integrations & Practices',
+        icon: 'code-2',
+        accent: 'violet',
+        items: ['JavaScript', 'TypeScript', 'Python', 'C', 'WhatsApp Business API', 'Google APIs', 'Firebase Auth', 'Facebook Graph API', 'ExcelJS', 'SendGrid', 'Git / GitHub / Bitbucket', 'Postman', 'Modular Monolith']
+      }
+    ];
+
+    // =========================================================================
+    // APP STATE
+    // =========================================================================
+    const state = {
+      theme: 'dark',
+      archTab: 'rag',
+      archStep: 0,
+      simTimer: null,
+      projectFilter: 'all',
+      expFilter: 'all',
+      skillFilter: 'all',
+      toastTimer: null
+    };
+
+    // =========================================================================
+    // THEME MANAGEMENT (Default Dark, persistent with try/catch)
+    // =========================================================================
+    function applyTheme(theme) {
+      state.theme = theme;
+      const root = document.documentElement;
+      if (theme === 'dark') {
+        root.classList.add('dark');
+        document.getElementById('themeLabel').textContent = 'Light';
+      } else {
+        root.classList.remove('dark');
+        document.getElementById('themeLabel').textContent = 'Dark';
+      }
+      try {
+        localStorage.setItem('shivam_portfolio_theme', theme);
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('shivam_portfolio_theme');
+      } catch (e) {}
+      applyTheme(saved === 'light' ? 'light' : 'dark');
+    }
+
+    // =========================================================================
+    // TOAST & CLIPBOARD HELPERS
+    // =========================================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2600);
+    }
+
+    function copyText(text, label) {
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(`${label} copied to clipboard`);
+        } catch (err) {
+          showToast(`Could not copy ${label}`);
+        }
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(`${label} copied to clipboard`))
+          .catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE ARCHITECTURE RENDERER & SIMULATOR
+    // =========================================================================
+    function stopSimulation() {
+      if (state.simTimer) {
+        clearInterval(state.simTimer);
+        state.simTimer = null;
+      }
+      const btnLabel = document.getElementById('simulateArchLabel');
+      if (btnLabel) {
+        btnLabel.textContent = state.archTab === 'rag' ? 'Simulate RAG Trace' : 'Simulate PMS Sync';
+      }
+    }
+
+    function renderArchitecture(appendLogOnly = false) {
+      const arch = ARCHITECTURES[state.archTab];
+      document.getElementById('archTitle').textContent = arch.title;
+      document.getElementById('archSubtitle').textContent = arch.subtitle;
+
+      if (!state.simTimer) {
+        document.getElementById('simulateArchLabel').textContent =
+          state.archTab === 'rag' ? 'Simulate RAG Trace' : 'Simulate PMS Sync';
+      }
+
+      const nodesContainer = document.getElementById('archNodesContainer');
+      nodesContainer.innerHTML = arch.stages.map((st, idx) => {
+        const isActive = idx === state.archStep;
+        return `
+          <button type="button" data-stage-idx="${idx}"
+            class="arch-node-btn text-left p-3.5 rounded-xl border transition-all ${
+              isActive
+                ? 'border-emerald-500 bg-emerald-500/10 node-active'
+                : 'border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-obsidian/70 hover:border-emerald-500/50'
+            }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-semibold ${isActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}">STEP ${st.step}</span>
+              ${idx < arch.stages.length - 1 ? '<span class="hidden lg:inline text-slate-400 dark:text-slate-600 text-xs">→</span>' : '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>'}
+            </div>
+            <div class="text-sm font-bold text-slate-900 dark:text-white mt-1.5">${st.short}</div>
+            <div class="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">${st.latency}</div>
+          </button>
+        `;
+      }).join('');
+
+      const active = arch.stages[state.archStep];
+      document.getElementById('stageBadge').textContent = `STAGE ${active.step} OF 0${arch.stages.length}`;
+      document.getElementById('stageLatency').textContent = active.latency;
+      document.getElementById('stageTitle').textContent = active.title;
+      document.getElementById('stageDesc').textContent = active.desc;
+      document.getElementById('stageTechTags').innerHTML = active.tech.map(t =>
+        `<span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">${t}</span>`
+      ).join('');
+
+      const logOut = document.getElementById('traceLogOutput');
+      if (!appendLogOnly) {
+        logOut.innerHTML = `<div class="text-slate-400">$ inspect --pipeline=${state.archTab} --stage=${active.step}</div><div class="text-emerald-400">${active.log}</div>`;
+        document.getElementById('traceStatus').textContent = 'INSPECTING';
+      }
+
+      nodesContainer.querySelectorAll('.arch-node-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopSimulation();
+          state.archStep = Number(btn.dataset.stageIdx);
+          renderArchitecture(false);
+        });
+      });
+    }
+
+    function runArchitectureSimulation() {
+      if (state.simTimer) {
+        stopSimulation();
+        document.getElementById('traceStatus').textContent = 'PAUSED';
+        return;
+      }
+      const arch = ARCHITECTURES[state.archTab];
+      const logOut = document.getElementById('traceLogOutput');
+      const statusEl = document.getElementById('traceStatus');
+      state.archStep = 0;
+      logOut.innerHTML = `<div class="text-cyan-400">$ simulate --pipeline=${state.archTab} --mode=live</div>`;
+      statusEl.textContent = 'RUNNING';
+      document.getElementById('simulateArchLabel').textContent = 'Stop Trace';
+
+      const emitStep = (idx) => {
+        state.archStep = idx;
+        renderArchitecture(true);
+        const line = document.createElement('div');
+        line.className = idx === arch.stages.length - 1 ? 'text-emerald-400 font-semibold' : 'text-slate-300';
+        line.textContent = arch.stages[idx].log;
+        logOut.appendChild(line);
+        logOut.scrollTop = logOut.scrollHeight;
+      };
+
+      emitStep(0);
+      let stepIdx = 1;
+      state.simTimer = setInterval(() => {
+        if (stepIdx >= arch.stages.length) {
+          stopSimulation();
+          statusEl.textContent = 'COMPLETED';
+          return;
+        }
+        emitStep(stepIdx);
+        stepIdx += 1;
+      }, 900);
+    }
+
+    // =========================================================================
+    // PROJECTS RENDERER & MODAL
+    // =========================================================================
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      const filtered = state.projectFilter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.categories.includes(state.projectFilter));
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-6 flex flex-col justify-between hover:border-emerald-500/60 transition-all shadow-sm">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">${p.title}</h3>
+                <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">${p.subtitle}</div>
+              </div>
+              ${p.url ? `
+                <a href="${p.url}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${p.title}"
+                  class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-emerald-500 hover:border-emerald-500/60 transition-colors shrink-0">
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+              ` : ''}
+            </div>
+
+            <div class="mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-800 dark:text-emerald-300 font-medium leading-relaxed">
+              ${p.impact}
+            </div>
+
+            <p class="mt-3.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              ${p.summary}
+            </p>
+
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              ${p.stack.slice(0, 6).map(tech =>
+                `<span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-obsidian border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">${tech}</span>`
+              ).join('')}
+              ${p.stack.length > 6 ? `<span class="font-mono text-[11px] px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400">+${p.stack.length - 6}</span>` : ''}
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <button type="button" data-open-project="${p.id}"
+              class="open-project-btn inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+              <span>Inspect Architecture &amp; Details</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+            ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Live Product ↗</a>` : '<span class="font-mono text-[11px] text-slate-400">Internal SaaS</span>'}
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.open-project-btn').forEach(btn => {
+        btn.addEventListener('click', () => openProjectModal(btn.dataset.openProject));
+      });
+      lucide.createIcons();
+    }
+
+    function openProjectModal(projectId) {
+      const p = PROJECTS.find(item => item.id === projectId);
+      if (!p) return;
+      document.getElementById('modalSubtitle').textContent = p.subtitle;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalImpactBanner').textContent = p.impact;
+      document.getElementById('modalBullets').innerHTML = p.bullets.map(b =>
+        `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0"></span><span>${b}</span></li>`
+      ).join('');
+      document.getElementById('modalStack').innerHTML = p.stack.map(t =>
+        `<span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">${t}</span>`
+      ).join('');
+      document.getElementById('modalFooterLinks').innerHTML = `
+        <span class="text-xs text-slate-500 dark:text-slate-400">Production Hospitality SaaS Architecture</span>
+        ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors">Visit Live Platform <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>` : ''}
+      `;
+      document.getElementById('projectModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      document.getElementById('projectModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // EXPERIENCE TIMELINE RENDERER
+    // =========================================================================
+    function renderExperience() {
+      const container = document.getElementById('experienceTimeline');
+      const items = EXPERIENCE.map(exp => {
+        const bullets = state.expFilter === 'all'
+          ? exp.bullets
+          : exp.bullets.filter(b => b.tags.includes(state.expFilter));
+        return { ...exp, filteredBullets: bullets };
+      }).filter(exp => exp.filteredBullets.length > 0);
+
+      container.innerHTML = items.map((exp, idx) => `
+        <div class="relative sm:pl-14">
+          <div class="hidden sm:flex absolute left-2.5 top-5 w-5 h-5 rounded-full border-2 ${idx === 0 ? 'border-emerald-500 bg-emerald-500/20' : 'border-slate-400 dark:border-slate-600 bg-white dark:bg-obsidian'} items-center justify-center">
+            <span class="w-2 h-2 rounded-full ${idx === 0 ? 'bg-emerald-500' : 'bg-slate-400 dark:bg-slate-500'}"></span>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">${exp.role}</h3>
+                <div class="text-sm font-medium text-emerald-700 dark:text-emerald-400">
+                  ${exp.company} ${exp.note ? `<span class="text-slate-500 dark:text-slate-400 font-normal">· ${exp.note}</span>` : ''}
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">${exp.period}</span>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">${exp.location}</span>
+              </div>
+            </div>
+            <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              ${exp.filteredBullets.map(b => `
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
+                  <span>${b.text}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // SKILLS RENDERER
+    // =========================================================================
+    function renderSkills() {
+      const grid = document.getElementById('skillsGrid');
+      const filtered = state.skillFilter === 'all'
+        ? SKILLS
+        : SKILLS.filter(s => s.id === state.skillFilter);
+
+      const accentClasses = {
+        emerald: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
+        cyan: 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400',
+        indigo: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400',
+        amber: 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
+        sky: 'bg-sky-500/15 text-sky-600 dark:text-sky-400',
+        violet: 'bg-violet-500/15 text-violet-600 dark:text-violet-400'
+      };
+
+      grid.innerHTML = filtered.map(cat => `
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl ${accentClasses[cat.accent]} flex items-center justify-center">
+              <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">${cat.title}</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${cat.items.map(skill =>
+              `<span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-300">${skill}</span>`
+            ).join('')}
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // EVENT WIRING & INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderArchitecture(false);
+      renderProjects();
+      renderExperience();
+      renderSkills();
+      lucide.createIcons();
+
+      // Theme toggle
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      // Mobile menu
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const iconOpen = document.getElementById('mobileMenuIconOpen');
+      const iconClose = document.getElementById('mobileMenuIconClose');
+
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileMenuBtn.addEventListener('click', () => {
+        setMobileMenu(mobileMenu.classList.contains('hidden'));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      // Architecture tabs & simulator
+      document.querySelectorAll('.arch-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopSimulation();
+          state.archTab = btn.dataset.archTab;
+          state.archStep = 0;
+          document.querySelectorAll('.arch-tab-btn').forEach(b => {
+            const active = b.dataset.archTab === state.archTab;
+            b.className = active
+              ? 'arch-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-emerald-600 text-white shadow-sm'
+              : 'arch-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+          });
+          renderArchitecture(false);
+        });
+      });
+      document.getElementById('simulateArchBtn').addEventListener('click', runArchitectureSimulation);
+
+      // Project filters
+      document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.projectFilter = btn.dataset.projectFilter;
+          document.querySelectorAll('.proj-filter-btn').forEach(b => {
+            const active = b.dataset.projectFilter === state.projectFilter;
+            b.className = active
+              ? 'proj-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white transition-colors'
+              : 'proj-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300/80 dark:hover:bg-slate-700 transition-colors';
+          });
+          renderProjects();
+        });
+      });
+
+      // Experience filters
+      document.querySelectorAll('.exp-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.expFilter = btn.dataset.expFilter;
+          document.querySelectorAll('.exp-filter-btn').forEach(b => {
+            const active = b.dataset.expFilter === state.expFilter;
+            b.className = active
+              ? 'exp-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white transition-colors'
+              : 'exp-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300/80 dark:hover:bg-slate-700 transition-colors';
+          });
+          renderExperience();
+        });
+      });
+
+      // Skill filters
+      document.querySelectorAll('.skill-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.skillFilter = btn.dataset.skillFilter;
+          document.querySelectorAll('.skill-filter-btn').forEach(b => {
+            const active = b.dataset.skillFilter === state.skillFilter;
+            b.className = active
+              ? 'skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition-colors'
+              : 'skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors';
+          });
+          renderSkills();
+        });
+      });
+
+      // Modal close controls
+      document.getElementById('closeModalBtn').addEventListener('click', closeProjectModal);
+      document.getElementById('projectModal').addEventListener('click', (e) => {
+        if (e.target.id === 'projectModal') closeProjectModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeProjectModal();
+      });
+
+      // Copy buttons
+      document.getElementById('heroCopyEmailBtn').addEventListener('click', () => {
+        copyText('shiv.sharma4709@gmail.com', 'Email');
+      });
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          copyText(btn.dataset.copy, btn.dataset.copyLabel || 'Text');
+        });
+      });
+
+      // Contact form helpers
+      function getValidatedContactPayload() {
+        const name = document.getElementById('contactName').value.trim();
+        const email = document.getElementById('contactEmail').value.trim();
+        const topic = document.getElementById('contactTopic').value;
+        const message = document.getElementById('contactMessage').value.trim();
+        const errEl = document.getElementById('contactError');
+
+        if (!name || !email || !message) {
+          errEl.textContent = 'Please fill in your name, email, and message before continuing.';
+          errEl.classList.remove('hidden');
+          return null;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          errEl.textContent = 'Please enter a valid email address.';
+          errEl.classList.remove('hidden');
+          return null;
+        }
+        errEl.classList.add('hidden');
+        return { name, email, topic, message };
+      }
+
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = getValidatedContactPayload();
+        if (!data) return;
+        const subject = encodeURIComponent(`[Portfolio] ${data.topic} — ${data.name}`);
+        const body = encodeURIComponent(`Hi Shivam,\n\n${data.message}\n\nBest,\n${data.name}\n${data.email}`);
+        window.location.href = `mailto:shiv.sharma4709@gmail.com?subject=${subject}&body=${body}`;
+        showToast('Opening your email client with the drafted message');
+      });
+
+      document.getElementById('copyFormSummaryBtn').addEventListener('click', () => {
+        const data = getValidatedContactPayload();
+        if (!data) return;
+        const formatted = `To: shiv.sharma4709@gmail.com\nSubject: ${data.topic} — ${data.name}\n\n${data.message}\n\nFrom: ${data.name} (${data.email})`;
+        copyText(formatted, 'Message summary');
+      });
+
+      // Active section highlight on scroll
+      const sections = ['architecture', 'projects', 'experience', 'skills', 'recognition', 'contact']
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+      const navLinks = document.querySelectorAll('a[data-nav]');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navLinks.forEach(link => {
+              link.classList.toggle('nav-link-active', link.dataset.nav === entry.target.id);
+            });
+          }
+        });
+      }, { rootMargin: '-30% 0px -55% 0px' });
+
+      sections.forEach(sec => observer.observe(sec));
+    });
+  </script>
+</body>
+</html>
